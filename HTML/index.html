@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ハッカソン攻略クイズ</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding: 40px; }
+        .quiz-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h1 { color: #24292f; border-bottom: 3px solid #0969da; padding-bottom: 10px; font-size: 24px; }
+        .pair-name { color: #57606a; font-size: 14px; margin-bottom: 20px; }
+        .question { background: #f6f8fa; padding: 15px; border-left: 5px solid #afb8c1; margin-bottom: 20px; }
+        .answer-box { font-weight: bold; color: #cf222e; font-size: 18px; min-height: 25px; border-bottom: 2px dashed #d0d7de; }
+        .hint { font-size: 12px; color: #57606a; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+    <h1>GitHubクイズ</h1>
+
+    <!-- Q1 -->
+    <div class="question">
+        <p><strong>Q1. ローカルで作業した後、GitHubに送る手順です。？に入るコマンドは？</strong></p>
+        <p style="font-size: 14px; color: #555;">git add .  →  git commit  →  <b>git ？？？</b></p>
+        A. <span class="answer-box">git ⚪︎⚪︎⚪︎⚪︎</span>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question">
+        <p><strong>Q2. 変更したコードを、チームのメインブランチに合流させるための依頼機能は？</strong></p>
+        <ul style="list-style: none; padding-left: 0; font-size: 14px;">
+            <li>1. プルリクエスト (Pull Request)</li>
+            <li>2. プッシュリクエスト (Push Request)</li>
+            <li>3. コードチェック (Code Check)</li>
+        </ul>
+        <!-- 解答番号を記入！ -->
+        A. <span class="answer-box">番</span>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question">
+        <p><strong>Q3. 本番のコードを壊さないために、新しく自分の「作業用ブランチ」を作って移動するコマンドは？</strong></p>
+        <ul style="list-style: none; padding-left: 0; font-size: 14px;">
+            <li>1. git status</li>
+            <li>2. git branch</li>
+            <li>3. git checkout -b feature/名前</li>
+        </ul>
+        A. <span class="answer-box">番</span>
+    </div>
+</div>
+
+<script>
+    const quizData = {
+        q1: "push",
+        q2: "1",
+        q3: "2"
+    };
+    function checkAnswer(id, inputElement) {
+        const userAnswer = inputElement.value.trim().toLowerCase();
+        const correctAnswer = quizData[id];
+        // クラスを一度リセット
+        inputElement.classList.remove('correct', 'shake');
+        if (userAnswer === correctAnswer) {
+            // 正解：色が変わる
+            inputElement.classList.add('correct');
+        } else if (userAnswer !== "" && userAnswer.length >= correctAnswer.length) {
+            // 間違い：少し揺れる演出
+            inputElement.classList.add('shake');
+            setTimeout(() => inputElement.classList.remove('shake'), 400);
+        }
+    }
+    // 各入力欄にイベントを設定
+    document.querySelectorAll('.answer-box').forEach(box => {
+        const id = box.getAttribute('data-id');
+        box.addEventListener('input', (e) => checkAnswer(id, e.target));
+    });
+</script>
+
+</body>
+</html>
